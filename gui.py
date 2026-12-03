@@ -57,15 +57,16 @@ def on_add():
 
     # I save the car only if the plate is new and the data is valid
     def on_save():
+        p = plate.get().strip().upper()  # I save the plate in uppercase, without spaces
 
-        if plate_exists(plate.get()):  # I check if the plate is already saved
+        if plate_exists(p):  # I check if the plate is already saved
             messagebox.showerror("ERROR ", "PLATE ALREADY EXISTS")
 
         else:
-            res = validate_vehicle(plate.get(), year.get(), price.get(), km.get())  # I get True or the error message
+            res = validate_vehicle(p, year.get(), price.get(), km.get())  # I get True or the error message
             if res == True:
                 # I save the car in the database
-                add_vehicle(plate.get(), brand.get(), model.get(), year.get(), price.get(), km.get())
+                add_vehicle(p, brand.get(), model.get(), year.get(), price.get(), km.get())
                 messagebox.showinfo("Saved", "Vehicle added")
             else:
                 messagebox.showerror("ERROR", res)
@@ -139,10 +140,11 @@ def on_delete():
 
     # I delete the car only if the plate exists
     def on_submit():
+        d = delinput.get().strip().upper()  # same format as when I save
 
-        if plate_exists(delinput.get()):
+        if plate_exists(d):
 
-            delete_vehicle(delinput.get())  # I delete it from the database
+            delete_vehicle(d)  # I delete it from the database
             messagebox.showinfo("SUCCESS", "VEHICLE DELETED SUCCESSFULLY")
         else:
             messagebox.showerror("ERROR", "VEHICLE NOT FOUND")

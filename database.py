@@ -74,6 +74,6 @@ def get_vehicle(search=""):  # I give search a default value (empty)
     if search == "":  # If search is empty, the user didn't type a brand or plate, so I return all cars
         rows = conn.execute("SELECT * FROM vehicles").fetchall()
     else:  # Otherwise I return only the cars with that brand or plate
-        rows = conn.execute("SELECT * FROM vehicles WHERE brand = ? OR plate = ?", (search, search)).fetchall()
+        rows = conn.execute("SELECT * FROM vehicles WHERE brand = ? OR plate = ?", (search, search.strip().upper())).fetchall()
     conn.close()
     return rows  # I return the list of tuples to gui.py
